@@ -113,7 +113,7 @@ class TestSubtraction:
 
     def test_subtract_positive_numbers(self):
         """Test subtracting positive numbers."""
-        # TODO: Implement
+        assert Calculator().subtract(10, 3) == 7
 
 
 class TestMultiplication:
@@ -121,7 +121,7 @@ class TestMultiplication:
 
     def test_multiply_positive_numbers(self):
         """Test multiplying positive numbers."""
-        # TODO: Implement
+        assert Calculator().multiply(4, 5) == 20
 
 
 class TestDivision:
@@ -129,7 +129,57 @@ class TestDivision:
 
     def test_divide_positive_numbers(self):
         """Test dividing positive numbers."""
-        # TODO: Implement
+        assert Calculator().divide(10, 2) == 5
+
+    @pytest.mark.parametrize(
+        ("dividend", "divisor", "expected"),
+        [(5, 2, 2.5), (10, -2, -5), (10, 1, 10)],
+    )
+    def test_divide_nonzero_values(self, dividend, divisor, expected):
+        assert Calculator().divide(dividend, divisor) == expected
+
+    @pytest.mark.parametrize("zero", [0, -0.0])
+    def test_divide_by_zero(self, zero):
+        with pytest.raises(ValueError, match="^Cannot divide by zero$"):
+            Calculator().divide(5, zero)
+
+
+class TestOperandValidation:
+    """Check the input range for both operands of all four operations."""
+
+    @pytest.mark.parametrize("operation", ["add", "subtract", "multiply", "divide"])
+    @pytest.mark.parametrize(
+        ("left", "right", "invalid"),
+        [
+            (-1_000_001, 2, -1_000_001),
+            (1_000_001, 2, 1_000_001),
+            (2, -1_000_001, -1_000_001),
+            (2, 1_000_001, 1_000_001),
+            (-1_000_000.5, 2, -1_000_000.5),
+            (2, 1_000_000.5, 1_000_000.5),
+        ],
+    )
+    def test_rejects_operands_outside_range(self, operation, left, right, invalid):
+        calculate = getattr(Calculator(), operation)
+        with pytest.raises(InvalidInputException) as error:
+            calculate(left, right)
+        assert error.value.args == (invalid,)
+
+    @pytest.mark.parametrize(
+        ("operation", "left", "right", "expected"),
+        [
+            ("add", -1_000_000, 1_000_000, 0),
+            ("add", 1_000_000, -1_000_000, 0),
+            ("subtract", -1_000_000, 1_000_000, -2_000_000),
+            ("subtract", 1_000_000, -1_000_000, 2_000_000),
+            ("multiply", -1_000_000, 1_000_000, -1_000_000_000_000),
+            ("multiply", 1_000_000, -1_000_000, -1_000_000_000_000),
+            ("divide", -1_000_000, 1_000_000, -1),
+            ("divide", 1_000_000, -1_000_000, -1),
+        ],
+    )
+    def test_includes_boundary_operands(self, operation, left, right, expected):
+        assert getattr(Calculator(), operation)(left, right) == expected
 
 
 

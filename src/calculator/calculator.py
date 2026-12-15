@@ -2,15 +2,21 @@
 A simple calculator module with basic arithmetic operations.
 """
 
+MIN_VALUE = -1_000_000
+MAX_VALUE = 1_000_000
+
 
 class InvalidInputException(Exception):
     """Exception raised when input values are outside the valid range."""
-    pass
+
+
+def _validate_operand(value):
+    if value < MIN_VALUE or value > MAX_VALUE:
+        raise InvalidInputException(value)
 
 
 class Calculator:
     """Calculator class providing basic arithmetic operations."""
-
 
 
     def add(self, a, b):
@@ -26,6 +32,8 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        _validate_operand(a)
+        _validate_operand(b)
         return a + b
 
     def subtract(self, a, b):
@@ -41,6 +49,8 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        _validate_operand(a)
+        _validate_operand(b)
         return a - b
 
     def multiply(self, a, b):
@@ -56,6 +66,8 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        _validate_operand(a)
+        _validate_operand(b)
         return a * b
 
     def divide(self, a, b):
@@ -72,11 +84,8 @@ class Calculator:
             InvalidInputException: If any input is outside valid range
             ValueError: If b is zero
         """
+        _validate_operand(a)
+        _validate_operand(b)
         if b == 0:
             raise ValueError("Cannot divide by zero")
         return a / b
-
-
-
-
-

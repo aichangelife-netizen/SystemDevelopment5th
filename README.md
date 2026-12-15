@@ -1,7 +1,7 @@
 # Calculator
 
-A Python calculator implementation with comprehensive test coverage and input validation.
-This Calculator can handle the values up to 1000000 (Not implemented yet on purpose)
+A Python calculator for addition, subtraction, multiplication, and division.
+Each operand must be between -1,000,000 and 1,000,000, inclusive.
 
 ## Features
 
@@ -23,7 +23,7 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
 3. Install dependencies:
 ```bash
-pip install pytest pytest-cov
+pip install pytest pytest-cov 'mutmut>=3.10,<4'
 ```
 
 ## Usage
@@ -42,10 +42,6 @@ result = calc.subtract(10, 3)   # 7
 result = calc.multiply(4, 5)    # 20
 result = calc.divide(10, 2)     # 5.0
 
-# Advanced operations
-result = calc.power(2, 3)       # 8
-result = calc.square_root(16)   # 4.0
-result = calc.modulo(10, 3)     # 1
 ```
 
 
@@ -74,6 +70,15 @@ View the HTML report:
 open htmlcov/index.html
 ```
 
+### Measure Mutation Score
+
+```bash
+mutmut run
+mutmut export-cicd-stats
+```
+
+The report in `mutants/mutmut-cicd-stats.json` gives the number of killed and generated mutants. The mutation score is the number killed divided by the total generated.
+
 ## Project Structure
 
 ```
@@ -84,7 +89,7 @@ SystemDevelopment5th/
 │       └── calculator.py          # Calculator implementation
 ├── tests/
 │   ├── __init__.py
-│   └── test_calculator.py         # Test suite (67 tests)
+│   └── test_calculator.py         # Calculator tests
 ├── .gitignore
 ├── .coveragerc                    # Coverage configuration
 ├── setup.cfg                      # Project configuration
@@ -127,7 +132,7 @@ SystemDevelopment5th/
 
 **`InvalidInputException`**
 - Raised when input values are outside the valid range [-1000000, 1000000]
-- Inherits from `Exception`
+- The exception argument is the out-of-range operand.
 
 
 ### Code Quality
@@ -144,6 +149,7 @@ The project follows Python best practices:
 - Python 3.12+
 - pytest 9.0+
 - pytest-cov 7.0+
+- mutmut 3.10+
 
 ## License
 
