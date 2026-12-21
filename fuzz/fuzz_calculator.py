@@ -15,16 +15,16 @@ def TestOneInput(data):
    # Added: Access the global variable and increment the count
    global TEST_COUNT
    TEST_COUNT += 1
-    
+
    # Create a provider to generate random data
    fdp = atheris.FuzzedDataProvider(data)
-    
+
    # Consume two random integers
    val_a = fdp.ConsumeInt(4)
    val_b = fdp.ConsumeInt(4)
    # Determine the operation (add, subtract, etc.) using a random number between 0 and 4
    op = fdp.ConsumeIntInRange(0, 4)
-    
+
    calc = Calculator()
 
    try:
@@ -40,7 +40,7 @@ def TestOneInput(data):
       # elif op == 4:
       #    calc.modulo(val_a, val_b)
 
-            
+
    except (ValueError, InvalidInputException):
       # Ignore expected errors such as division by zero or out-of-range input
       pass
@@ -54,7 +54,7 @@ def TestOneInput(data):
       print(f"op   : {op}")
       print(f"======================")
       print(f"Unexpected exception💥: {e} 😱")
-        
+
       # Report any other unexpected errors as a "crash"
       raise e
 

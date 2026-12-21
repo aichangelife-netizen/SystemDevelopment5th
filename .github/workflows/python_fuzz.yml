@@ -29,11 +29,11 @@ jobs:
       - name: Fuzzing (Generate Corpus)
         run: |
           export PYTHONPATH=$PYTHONPATH:$(pwd)
-          
+
           echo "--- Fuzzing Calculator ---"
           mkdir -p corpus_calc
           python fuzz/fuzz_calculator.py corpus_calc -max_total_time=120
-          
+
       # 2. Coverage Collection (Replay Phase)
       # This step separates crash handling from coverage measurement.
       # - Moves any crash/leak/timeout files generated in the previous step to a 'crashes' folder.
@@ -47,7 +47,7 @@ jobs:
           mv crash-* crashes/ || true
           mv leak-* crashes/ || true
           mv timeout-* crashes/ || true
-          
+
           export PYTHONPATH=$PYTHONPATH:$(pwd)
           # Replay inputs to collect coverage data
           coverage run --source=src fuzz/repro_coverage.py corpus_calc crashes

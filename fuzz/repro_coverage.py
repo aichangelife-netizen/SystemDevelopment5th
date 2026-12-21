@@ -21,10 +21,10 @@ def run_corpus(corpus_dir):
         # Skip directories or hidden files (e.g., .gitignore)
         if not os.path.isfile(path) or fname.startswith("."):
             continue
-            
+
         with open(path, "rb") as f:
             data = f.read()
-        
+
         try:
             # Replay the input data against the target function
             TestOneInput(data)

@@ -14,13 +14,13 @@ class StringCalculator:
         """
         Format: "Number Operator Number" (例: "10 + 2.5")
         """
-        
-        
+
+
         parts = expression.split(" ")
-        
+
         val_a = float(parts[0])
         val_b = float(parts[2])
-            
+
         op = parts[1]
 
         if op == '+':
